@@ -1,0 +1,64 @@
+import { Settings, Disc, PenTool, GitMerge, Wrench } from 'lucide-react';
+
+const services = [
+  {
+    title: 'Engine Block Reboring',
+    description: 'Precision resizing of engine cylinders to exact tolerances, restoring optimal compression and performance for worn out blocks.',
+    icon: Disc,
+  },
+  {
+    title: 'Cylinder Honing',
+    description: 'Advanced cross-hatch surface finishing to ensure proper piston ring seating and superior oil retention for longevity.',
+    icon: Settings,
+  },
+  {
+    title: 'Precision Lathe Operations',
+    description: 'Custom machining of engine components with micro-level accuracy to meet OEM or custom performance specifications.',
+    icon: PenTool,
+  },
+  {
+    title: 'Shaft Modifications',
+    description: 'Expert turning, balancing, and modification of crankshafts and camshafts to support high-stress heavy-duty applications.',
+    icon: GitMerge,
+  },
+  {
+    title: 'Complete Engine Rebuilding',
+    description: 'End-to-end dismantling, cleaning, machining, and reassembly services to bring your engine back to factory-fresh condition.',
+    icon: Wrench,
+  },
+];
+
+export default function Services() {
+  return (
+    <section id="services" className="py-24 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-orange-500 font-semibold tracking-wide uppercase text-sm mb-3">Our Expertise</h2>
+          <h3 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Industrial-Grade Machining Services</h3>
+          <p className="text-slate-600 text-lg">
+            Equipped with state-of-the-art machinery and decades of mechanical expertise, we deliver precision engineering solutions.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {services.map((service, index) => (
+            <div 
+              key={index} 
+              className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 hover:shadow-xl hover:border-orange-200 transition-all duration-300 group"
+            >
+              <div className="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-orange-500 transition-colors duration-300">
+                <service.icon className="w-7 h-7 text-orange-500 group-hover:text-white transition-colors duration-300" />
+              </div>
+              <h4 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-orange-600 transition-colors">
+                {service.title}
+              </h4>
+              <p className="text-slate-600 leading-relaxed">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
